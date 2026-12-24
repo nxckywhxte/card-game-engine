@@ -1,0 +1,41 @@
+name: "Задача / Улучшение (Feature Request)"
+description: "Запрос на расширение правил, контрактов, инструментов тестирования, повторов или сборки"
+title: "[задача][модуль]: краткое описание требования"
+labels:
+  - "тип: задача"
+  - "требует-разбора"
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Бизнес- и инженерное обоснование
+      placeholder: Какую задачу решает изменение и к какому классу карточных игр относится (без выхода за рамки ККИ).
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Предлагаемое решение и контракты
+      placeholder: Какие типы, замкнутые иерархии, политики видимости или модули build-logic затрагиваются.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Совместимость, многопоточность и память
+      placeholder: Влияние на версию набора правил, формат контрольных точек, совместимость с виртуальными потоками и аллокации.
+    validations:
+      required: true
+  - type: checkboxes
+    id: acceptance
+    attributes:
+      label: Критерии приёмки
+      options:
+        - label: Инварианты состояния и честная видимость сохранены
+          required: true
+        - label: Использованы стандартные механизмы Java 25 и принципы SOLID без лишних обёрток
+          required: true
+        - label: Покрыто контрактными, модульными и (при необходимости) стресс-тестами
+          required: true
+        - label: Документация программного интерфейса и диагностика оформлены на русском языке без сокращений
+          required: true
