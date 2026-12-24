@@ -1,0 +1,72 @@
+name: "Дефект (Bug Report)"
+description: "Регистрация ошибки в ядре, среде выполнения, правилах, тестах, повторах или сборке"
+title: "[дефект][модуль]: краткое описание проблемы"
+labels:
+  - "тип: дефект"
+  - "требует-разбора"
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: Затронутый модуль
+      options:
+        - core-api
+        - engine-runtime
+        - rules-support
+        - testing-kit
+        - games/blackjack
+        - games/uno
+        - games/durak
+        - build-logic
+        - docs / repository
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Критичность
+      options:
+        - "Критическая (нарушение инвариантов, утечка видимости, гонка данных, потеря карт)"
+        - "Высокая (неверный переход правил, поломка повторов, сбой сборки)"
+        - "Средняя (некорректная диагностика, лишние аллокации, проблемы документации)"
+        - "Низкая (косметическое замечание)"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Описание дефекта
+      placeholder: Чётко опишите наблюдаемое поведение и затронутые пакеты io.github.nxckywhxte.card.game.engine.*.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Воспроизведение и детерминированный контекст
+      placeholder: |
+        1. Версия набора правил:
+        2. Начальное число (seed):
+        3. Последовательность действий или команда Gradle:
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемый результат
+      placeholder: Какими должны быть снимок состояния, события, результат проверки или артефакт сборки.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Диагностика и журнал ошибок
+      placeholder: Вставьте полный текст исключения, отказа проверки (на русском языке) или вывод проверки.
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Окружение
+      placeholder: "Java 25.x.x | Gradle 9.9.4 | ОС | ветка / коммит"
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Архитектура и спецификация 1.0.0
+    url: ./docs/ARCHITECTURE.md
+    about: Сверьте границы модулей, корневой пакет io.github.nxckywhxte.card.game.engine и инварианты.
+  - name: Регламент участия и стандарты
+    url: ./CONTRIBUTING.md
+    about: Правила веток, кодировки UTF-8, русской документации и проверок качества.
